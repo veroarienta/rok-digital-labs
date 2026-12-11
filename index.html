@@ -1,0 +1,479 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>RÖK Digital Labs</title>
+<meta name="claude:search" content="A one-page website for an independent software and digital product lab, with sections for the lab, capabilities, products, philosophy, FAQ and contact. Charcoal, ivory and lime palette with large uppercase grotesk headlines, an animated orbit-and-nodes hero graphic and a scrolling tagline marquee. Switches between English and Spanish. Also a studio landing page or company homepage.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+/* Layout: editorial single page. Charcoal hero, ivory content bands, lime philosophy band, charcoal close.
+   Single deliberate look (the brand brief fixes the palette), so no light/dark pair. */
+:root {
+  --charcoal: #171717;
+  --ivory: #F1EFE8;
+  --lime: #D6F36A;
+  --grey: #777777;
+  --white: #FFFFFF;
+  --sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --gut-l: max(16px, env(safe-area-inset-left, 0px));
+  --gut-r: max(16px, env(safe-area-inset-right, 0px));
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body {
+  margin: 0;
+  background: var(--charcoal);
+  color: var(--ivory);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 60; background: var(--charcoal);
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+::selection { background: var(--lime); color: var(--charcoal); }
+h1, h2, h3, h4, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+
+.wrap { max-width: 80rem; margin: 0 auto; padding-left: var(--gut-l); padding-right: var(--gut-r); }
+.eyebrow { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .2em; color: var(--grey); }
+.display { font-weight: 700; text-transform: uppercase; letter-spacing: -.045em; line-height: .92; text-wrap: balance; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 999px;
+  padding: .9rem 1.5rem; font: 600 13px/1 var(--sans); text-transform: uppercase; letter-spacing: .08em;
+  text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: transform .25s, background .25s, color .25s, border-color .25s; }
+.btn-primary { background: var(--lime); color: var(--charcoal); }
+.btn-primary:hover { background: var(--white); transform: translateY(-2px); }
+.btn-ghost { border-color: rgba(241,239,232,.3); color: var(--ivory); background: transparent; }
+.btn-ghost:hover { border-color: var(--lime); color: var(--lime); }
+.arrow { transition: transform .25s; }
+.btn:hover .arrow { transform: translate(2px, -2px); }
+
+/* header */
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: rgba(23,23,23,.92); backdrop-filter: blur(10px); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; height: 64px; }
+.brand { text-decoration: none; font-size: 22px; font-weight: 700; letter-spacing: -.045em; display: inline-flex; align-items: baseline; gap: 2px; }
+.dot { display: inline-block; width: .28em; height: .28em; border-radius: 50%; background: var(--lime); margin-left: 2px; }
+.brand small { font: 400 10px var(--mono); letter-spacing: .25em; text-transform: uppercase; color: var(--grey); margin-left: 8px; }
+.links { display: flex; gap: 1.5rem; }
+.links a { font: 400 12px var(--mono); text-transform: uppercase; letter-spacing: .18em; text-decoration: none; color: rgba(241,239,232,.7); transition: color .2s; }
+.links a:hover { color: var(--lime); }
+.right { display: flex; align-items: center; gap: 1.25rem; }
+.lang { display: flex; gap: .4rem; align-items: center; font: 400 12px var(--mono); text-transform: uppercase; letter-spacing: .18em; color: var(--grey); }
+.lang button { all: unset; cursor: pointer; color: rgba(241,239,232,.6); }
+.lang button:hover { color: var(--lime); }
+.lang button[aria-current="true"] { color: var(--lime); }
+.burger { display: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(241,239,232,.25); background: none; color: var(--ivory); cursor: pointer; font: 400 18px var(--sans); }
+.mobile { border-top: 1px solid rgba(241,239,232,.1); background: var(--charcoal); }
+.mobile a { display: block; padding: 1rem 0; font-size: 24px; font-weight: 600; letter-spacing: -.02em; text-decoration: none; border-bottom: 1px solid rgba(241,239,232,.1); }
+@media (max-width: 980px) {
+  .links, .cta-top { display: none; }
+  .burger { display: inline-flex; align-items: center; justify-content: center; }
+}
+
+/* hero */
+.hero { position: relative; overflow: hidden; background: var(--charcoal); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
+.gridbg { position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(to right, rgba(241,239,232,.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(241,239,232,.07) 1px, transparent 1px);
+  background-size: 64px 64px; }
+.hero-in { position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2.5rem; align-items: center; padding-block: 4.5rem 4rem; }
+.kicker { display: flex; align-items: center; gap: .75rem; color: var(--lime); margin-bottom: 2rem; }
+.kicker::before { content: ""; width: 2rem; height: 1px; background: var(--lime); flex: none; }
+.hero h1 { font-size: clamp(2.9rem, 8.6vw, 7.25rem); }
+.hero h1 em { font-style: normal; color: var(--lime); }
+.hero p.lead { margin-top: 2rem; max-width: 36rem; font-size: clamp(1.05rem, 2vw, 1.25rem); line-height: 1.6; color: rgba(241,239,232,.75); }
+.hero .ctas { margin-top: 2.5rem; display: flex; flex-wrap: wrap; gap: .75rem; }
+.viz { width: 100%; max-width: 30rem; aspect-ratio: 1; margin: 0 auto; }
+.viz svg { width: 100%; height: 100%; display: block; }
+@media (max-width: 860px) { .hero-in { grid-template-columns: minmax(0, 1fr); padding-block: 3.5rem 2.5rem; } .viz { max-width: 22rem; } }
+
+.marquee { position: relative; border-top: 1px solid rgba(241,239,232,.1); overflow: hidden; padding: 1rem 0; }
+.track { display: flex; width: max-content; animation: marquee 32s linear infinite; font: 400 12px var(--mono); text-transform: uppercase; letter-spacing: .3em; color: var(--grey); white-space: nowrap; }
+.track span { display: inline-flex; align-items: center; gap: 2.5rem; padding-right: 2.5rem; }
+.track span::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--lime); }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* svg animation */
+.spin { transform-origin: 250px 250px; animation: spin 40s linear infinite; }
+.spin-r { transform-origin: 250px 250px; animation: spin 60s linear infinite reverse; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.node { animation: pulse 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes pulse { 0%,100% { opacity: .35; transform: scale(1); } 50% { opacity: 1; transform: scale(1.6); } }
+.flow { animation: flow 2.4s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -48; } }
+.float { animation: floaty 7s ease-in-out infinite; }
+@keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.line { transform-box: fill-box; transform-origin: left center; animation: line 4s ease-in-out infinite alternate; }
+@keyframes line { 0% { transform: scaleX(.15); } 60%,100% { transform: scaleX(1); } }
+
+/* bands */
+.band { padding-block: 6rem; }
+.band.light { background: var(--ivory); color: var(--charcoal); position: relative; }
+.band.light .gridbg { background-image: linear-gradient(to right, rgba(23,23,23,.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(23,23,23,.06) 1px, transparent 1px); opacity: .6; }
+.band.dark { background: var(--charcoal); color: var(--ivory); position: relative; overflow: hidden; }
+.band.lime { background: var(--lime); color: var(--charcoal); }
+.rel { position: relative; }
+
+/* about */
+.about-top { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 10fr); gap: 3rem; }
+.about h2 { font-size: clamp(2.4rem, 6.4vw, 5.6rem); line-height: .95; }
+.about h2 span { color: var(--grey); }
+.about-cols { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; }
+.about-cols p { font-size: clamp(1.05rem, 2vw, 1.25rem); line-height: 1.6; color: rgba(23,23,23,.8); }
+.disc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: rgba(23,23,23,.15); border: 1px solid rgba(23,23,23,.15); border-radius: 16px; overflow: hidden; }
+.disc li { background: var(--ivory); padding: 1.25rem; }
+.disc small { font: 400 12px var(--mono); color: var(--grey); }
+.disc p { margin-top: 1.5rem; font-size: 18px; font-weight: 600; letter-spacing: -.01em; color: var(--charcoal); line-height: 1.3; }
+.pillars-h { margin: 5rem 0 1.5rem; }
+.pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.pillar { display: flex; flex-direction: column; justify-content: space-between; min-height: 18rem; padding: 1.75rem; border: 1px solid rgba(23,23,23,.15); border-radius: 24px; background: var(--ivory); color: var(--charcoal); transition: background .3s, color .3s; }
+.pillar svg { color: var(--charcoal); transition: color .3s, transform .5s; }
+.pillar h4 { font-size: 24px; font-weight: 700; text-transform: uppercase; letter-spacing: -.02em; }
+.pillar p { margin-top: .75rem; color: rgba(23,23,23,.7); transition: color .3s; }
+.pillar:hover { background: var(--charcoal); color: var(--ivory); }
+.pillar:hover svg { color: var(--lime); transform: rotate(12deg); }
+.pillar:hover p { color: rgba(241,239,232,.7); }
+@media (max-width: 860px) { .about-top { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } .about-cols { grid-template-columns: minmax(0, 1fr); } .pillars { grid-template-columns: minmax(0, 1fr); } .pillar { min-height: 14rem; } }
+
+/* what we do */
+.wwd-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.5rem; margin-bottom: 3rem; }
+.wwd-head h2 { font-size: clamp(2.25rem, 5.4vw, 4.5rem); line-height: 1; margin-top: 1rem; }
+.wwd-head p { max-width: 24rem; color: rgba(23,23,23,.7); }
+.cap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid rgba(23,23,23,.15); border-radius: 24px; overflow: hidden; }
+.cap li { border-bottom: 1px solid rgba(23,23,23,.15); }
+.cap li:nth-child(odd) { border-right: 1px solid rgba(23,23,23,.15); }
+.cap li:nth-last-child(-n+2) { border-bottom: 0; }
+.cap article { height: 100%; min-height: 18rem; padding: 2.25rem; display: flex; flex-direction: column; justify-content: space-between; background: var(--ivory); transition: background .3s; }
+.cap article:hover { background: var(--lime); }
+.cap .row { display: flex; justify-content: space-between; align-items: flex-start; }
+.cap .num { font: 400 12px var(--mono); color: var(--grey); transition: color .3s; }
+.cap article:hover .num { color: var(--charcoal); }
+.cap .ico { color: var(--charcoal); transition: transform .3s; }
+.cap article:hover .ico { transform: rotate(6deg) scale(1.1); }
+.cap h3 { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 700; text-transform: uppercase; letter-spacing: -.02em; line-height: 1.1; }
+.cap p { margin-top: .75rem; max-width: 24rem; color: rgba(23,23,23,.7); transition: color .3s; }
+.cap article:hover p { color: var(--charcoal); }
+@media (max-width: 700px) { .cap { grid-template-columns: minmax(0, 1fr); } .cap li { border-right: 0 !important; border-bottom: 1px solid rgba(23,23,23,.15) !important; } .cap li:last-child { border-bottom: 0 !important; } .cap article { min-height: 14rem; padding: 1.75rem; } }
+
+/* products */
+.prod-head { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 1.5rem; align-items: end; margin-bottom: 3.5rem; }
+.prod-head h2 { font-size: clamp(2.6rem, 7.6vw, 6.6rem); margin-top: 1rem; }
+.prod-head p { color: rgba(241,239,232,.7); max-width: 26rem; }
+.prod-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1.5rem; }
+.pcard { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; height: 100%; padding: 2.5rem; border: 1px solid rgba(241,239,232,.15); border-radius: 24px; background: rgba(241,239,232,.03); transition: border-color .3s; }
+.pcard:hover { border-color: rgba(214,243,106,.6); }
+.pcard::before { content: ""; position: absolute; right: -4rem; top: -4rem; width: 16rem; height: 16rem; border-radius: 50%; border: 1px solid rgba(241,239,232,.1); transition: transform .7s; }
+.pcard:hover::before { transform: scale(1.25); }
+.tags { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.tags .id { font: 400 12px var(--mono); color: var(--grey); }
+.pill { border-radius: 999px; padding: .25rem .75rem; font: 400 11px var(--mono); text-transform: uppercase; letter-spacing: .15em; }
+.pill.cat { border: 1px solid rgba(241,239,232,.25); color: rgba(241,239,232,.8); }
+.pill.st { background: var(--lime); color: var(--charcoal); display: inline-flex; align-items: center; gap: .5rem; }
+.pill.st i { width: 6px; height: 6px; border-radius: 50%; background: var(--charcoal); animation: pulse 3.2s ease-in-out infinite; }
+.pcard h3 { position: relative; margin-top: 2.5rem; font-size: clamp(2.2rem, 5.5vw, 3.75rem); line-height: 1; }
+.pcard p { position: relative; margin-top: 1.5rem; max-width: 36rem; font-size: 18px; line-height: 1.6; color: rgba(241,239,232,.7); }
+.pcard .btn { position: relative; margin-top: 2.5rem; align-self: flex-start; }
+.next { display: flex; flex-direction: column; justify-content: space-between; min-height: 18rem; height: 100%; padding: 2.5rem; border: 1px dashed rgba(241,239,232,.25); border-radius: 24px; }
+.next .id { font: 400 12px var(--mono); color: var(--grey); }
+.next p.t { font-size: 30px; font-weight: 700; text-transform: uppercase; letter-spacing: -.04em; line-height: 1; color: rgba(241,239,232,.4); }
+.next p.s { margin-top: 1rem; font: 400 12px var(--mono); text-transform: uppercase; letter-spacing: .18em; color: var(--grey); }
+@media (max-width: 860px) { .prod-head, .prod-grid { grid-template-columns: minmax(0, 1fr); } .pcard, .next { padding: 1.75rem; } }
+
+/* philosophy */
+.phil-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.5rem; margin-bottom: 3.5rem; }
+.phil-head .eyebrow { color: rgba(23,23,23,.7); }
+.phil-head p { max-width: 28rem; font-size: 18px; font-weight: 500; line-height: 1.6; }
+.phil { border-top: 1px solid var(--charcoal); }
+.phil li { border-bottom: 1px solid var(--charcoal); }
+.phil .r { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 7fr) minmax(0, 4fr); gap: .75rem; align-items: baseline; padding-block: 2rem; transition: padding-left .3s; }
+.phil li:hover .r { padding-left: .75rem; }
+.phil .n { font: 400 12px var(--mono); }
+.phil .w { font-size: clamp(2.2rem, 8vw, 6.6rem); line-height: .9; overflow-wrap: anywhere; }
+@media (max-width: 760px) { .phil .r { grid-template-columns: minmax(0, 1fr); padding-block: 1.5rem; } }
+
+/* faq */
+.faq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem; }
+.faq h2 { font-size: clamp(2.25rem, 5vw, 4.25rem); margin-top: 1rem; line-height: .95; }
+.faq .list { border-top: 1px solid var(--charcoal); }
+details { border-bottom: 1px solid var(--charcoal); }
+summary { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.5rem; cursor: pointer; list-style: none; font-size: clamp(1.1rem, 2.2vw, 1.3rem); font-weight: 600; letter-spacing: -.01em; }
+summary::-webkit-details-marker { display: none; }
+.pm { position: relative; flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--charcoal); transition: background .2s; }
+.pm::before, .pm::after { content: ""; position: absolute; left: 50%; top: 50%; background: var(--charcoal); transform: translate(-50%, -50%); transition: transform .25s; }
+.pm::before { width: 12px; height: 1px; }
+.pm::after { width: 1px; height: 12px; }
+details[open] .pm { background: var(--lime); }
+details[open] .pm::after { transform: translate(-50%, -50%) rotate(90deg); }
+details p { max-width: 40rem; padding-bottom: 1.5rem; color: rgba(23,23,23,.75); }
+@media (max-width: 860px) { .faq { grid-template-columns: minmax(0, 1fr); gap: 2rem; } }
+
+/* contact */
+.contact { text-align: center; padding-block: 8rem; }
+.contact .orbit { position: absolute; left: 50%; top: 50%; width: min(42rem, 120vw); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; border: 1px dashed rgba(241,239,232,.1); animation: spin2 60s linear infinite; pointer-events: none; }
+@keyframes spin2 { to { transform: translate(-50%, -50%) rotate(360deg); } }
+.contact h2 { max-width: 64rem; margin: 1.5rem auto 0; font-size: clamp(2.4rem, 7.4vw, 6.6rem); line-height: .95; }
+.contact h2 em { font-style: normal; color: var(--lime); }
+.contact p.lead { margin: 2rem auto 0; max-width: 34rem; font-size: clamp(1.05rem, 2vw, 1.25rem); color: rgba(241,239,232,.7); }
+.contact .act { margin-top: 3rem; display: flex; flex-direction: column; align-items: center; gap: 1.25rem; }
+.mail { display: inline-flex; align-items: center; gap: .75rem; flex-wrap: wrap; justify-content: center; }
+.mail code { font: 400 13px var(--mono); color: var(--ivory); user-select: all; overflow-wrap: anywhere; }
+.copy { border: 1px solid rgba(241,239,232,.3); background: none; color: var(--ivory); border-radius: 999px; padding: .4rem .9rem; font: 400 11px var(--mono); text-transform: uppercase; letter-spacing: .15em; cursor: pointer; }
+.copy:hover { border-color: var(--lime); color: var(--lime); }
+
+/* footer */
+footer { background: var(--charcoal); border-top: 1px solid rgba(241,239,232,.1); }
+.foot { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 2fr); gap: 3rem; padding-block: 3.5rem; }
+.foot .big { font-size: 48px; font-weight: 700; letter-spacing: -.045em; }
+.foot .desc { margin-top: 1rem; max-width: 20rem; color: rgba(241,239,232,.6); }
+.foot .tag { margin-top: 1.5rem; font: 400 12px var(--mono); letter-spacing: .25em; color: var(--lime); }
+.foot h2 { margin-bottom: 1rem; }
+.foot li { margin-bottom: .75rem; }
+.foot a, .foot .soon { font: 400 12px var(--mono); text-transform: uppercase; letter-spacing: .18em; color: rgba(241,239,232,.6); text-decoration: none; }
+.foot a:hover { color: var(--lime); }
+.foot .soon { color: var(--grey); }
+.copyr { border-top: 1px solid rgba(241,239,232,.1); padding-block: 1.5rem; font: 400 11px var(--mono); text-transform: uppercase; letter-spacing: .15em; color: var(--grey); }
+@media (max-width: 760px) { .foot { grid-template-columns: minmax(0, 1fr); gap: 2rem; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <nav class="bar" id="nav" aria-label="Primary"></nav>
+  </div>
+  <div class="mobile" id="mobile" hidden><div class="wrap" id="mobile-links"></div></div>
+</header>
+
+<main id="app"></main>
+<footer id="footer"></footer>
+
+<script>
+(function () {
+  var site = { email: "hello@rokdigitallabs.com", tagline: "BUILD. INNOVATE. SCALE." };
+
+  var D = {
+    en: {
+      nav: { cta: "Get in touch", open: "Open menu", close: "Close menu", lang: "Language",
+        links: [["about","Lab"],["what-we-do","What we do"],["products","Products"],["philosophy","Philosophy"],["faq","FAQ"],["contact","Contact"]] },
+      hero: { kicker: "Independent software & product lab", l1: "We build", l2: "what’s ", l2a: "next.",
+        text: "An independent digital product and software laboratory. We research, design, and develop technology that moves ideas forward.",
+        p: "Explore our work", s: "Get in touch" },
+      about: { eyebrow: "( 01 ) — The Lab", a: "More than software.", b: "A laboratory for ideas.",
+        text: "RÖK Digital Labs is an independent technology company building digital products and software solutions. We combine research, design, engineering, and experimentation to transform ideas into products that create real value.",
+        disc: ["Research","Design","Engineering","Experimentation"], ph: "How we work",
+        pillars: [["Curiosity","We start from questions, not templates. If a system can work better, we want to know why it doesn’t."],["Craft","Clean, accessible, well-engineered software. Details are part of the product."],["Impact","Technology only matters if it solves a real problem for real people and companies."]] },
+      wwd: { eyebrow: "( 02 ) — Capabilities", title: "What we do", intro: "Four disciplines, one lab. Each feeds the others.",
+        items: [["code","Software Development","Engineering scalable digital experiences and applications."],["cube","Digital Products","Turning ideas into functional, market-ready products."],["nodes","AI & Automation","Exploring intelligent systems and automated workflows."],["flask","Research & Innovation","Experimenting with emerging technologies and new possibilities."]] },
+      prod: { eyebrow: "( 03 ) — Our products", a: "Built in", b: "our lab.",
+        intro: "The first product in a growing ecosystem of independent digital products, all under one technology company.",
+        label: "PRODUCT", status: "In development", name: "Product Name",
+        desc: "A digital employment and talent marketplace designed to connect companies with people seeking professional opportunities, making searching, publishing, and managing roles more accessible, efficient, and organized.",
+        cta: "Discover the product", na: "Next", nb: "experiment", soon: "Coming soon" },
+      phil: { eyebrow: "( 04 ) — Our philosophy", intro: "Innovation comes from questioning existing systems, experimenting with ideas, and building useful technology.",
+        items: [["Think","Innovation starts by questioning existing systems and asking what they could become."],["Experiment","Ideas earn their place in the lab: prototyped fast, tested honestly, discarded without ego."],["Build","We turn what works into useful technology that people and companies rely on."],["Evolve","Every product teaches us something. We keep learning, refining, and moving forward."]] },
+      faq: { eyebrow: "( 05 ) — FAQ", title: "Every answer you need",
+        items: [["What is RÖK Digital Labs?","An independent technology laboratory focused on researching, designing, developing, and launching digital solutions that solve real problems."],["What do you work on?","Four areas: software development, digital products, AI and automation, and research and innovation."],["What is your first product?","A digital employment and talent platform that connects companies with people looking for professional opportunities. It is currently in development."],["Is RÖK only about that product?","No. The platform is the first of many. The goal is for RÖK to be the lab behind multiple independent digital products."],["Can we collaborate?","Yes. We are always open to meaningful collaborations, partnerships, and new opportunities. Write to us and tell us about your idea."]] },
+      contact: { eyebrow: "( 06 ) — Contact", a: "Have an idea worth ", b: "building?",
+        text: "We are always open to meaningful collaborations, partnerships, and new opportunities.", cta: "Start a conversation", copy: "Copy", copied: "Copied" },
+      foot: { desc: "An independent digital product and software laboratory.", links: "Links", projects: "Projects", rights: "All rights reserved." }
+    },
+    es: {
+      nav: { cta: "Contáctanos", open: "Abrir menú", close: "Cerrar menú", lang: "Idioma",
+        links: [["about","Laboratorio"],["what-we-do","Qué hacemos"],["products","Productos"],["philosophy","Filosofía"],["faq","Preguntas"],["contact","Contacto"]] },
+      hero: { kicker: "Laboratorio independiente de software y productos", l1: "Construimos", l2: "lo que ", l2a: "viene.",
+        text: "Un laboratorio independiente de productos digitales y software. Investigamos, diseñamos y desarrollamos tecnología que impulsa las ideas.",
+        p: "Explora nuestro trabajo", s: "Contáctanos" },
+      about: { eyebrow: "( 01 ) — El laboratorio", a: "Más que software.", b: "Un laboratorio de ideas.",
+        text: "RÖK Digital Labs es una empresa de tecnología independiente que crea productos digitales y soluciones de software. Combinamos investigación, diseño, ingeniería y experimentación para convertir ideas en productos que generan valor real.",
+        disc: ["Investigación","Diseño","Ingeniería","Experimentación"], ph: "Cómo trabajamos",
+        pillars: [["Curiosidad","Partimos de preguntas, no de plantillas. Si un sistema puede funcionar mejor, queremos saber por qué no lo hace."],["Oficio","Software limpio, accesible y bien construido. Los detalles son parte del producto."],["Impacto","La tecnología solo importa si resuelve un problema real para personas y empresas reales."]] },
+      wwd: { eyebrow: "( 02 ) — Capacidades", title: "Qué hacemos", intro: "Cuatro disciplinas, un laboratorio. Cada una alimenta a las demás.",
+        items: [["code","Desarrollo de software","Ingeniería de aplicaciones y experiencias digitales escalables."],["cube","Productos digitales","Convertimos ideas en productos funcionales, listos para el mercado."],["nodes","IA y automatización","Exploramos sistemas inteligentes y flujos de trabajo automatizados."],["flask","Investigación e innovación","Experimentamos con tecnologías emergentes y nuevas posibilidades."]] },
+      prod: { eyebrow: "( 03 ) — Nuestros productos", a: "Creado en", b: "nuestro lab.",
+        intro: "El primer producto de un ecosistema creciente de productos digitales independientes, todos bajo una misma empresa de tecnología.",
+        label: "PRODUCTO", status: "En desarrollo", name: "Nombre del producto",
+        desc: "Una plataforma digital de empleo y talento que conecta a empresas con personas que buscan oportunidades profesionales, y hace que buscar, publicar y gestionar vacantes sea más accesible, eficiente y ordenado.",
+        cta: "Descubre el producto", na: "Próximo", nb: "experimento", soon: "Muy pronto" },
+      phil: { eyebrow: "( 04 ) — Nuestra filosofía", intro: "La innovación nace de cuestionar los sistemas existentes, experimentar con ideas y construir tecnología útil.",
+        items: [["Pensar","Innovar empieza por cuestionar los sistemas existentes y preguntarse en qué podrían convertirse."],["Experimentar","Las ideas se ganan su lugar en el laboratorio: se prototipan rápido, se prueban con honestidad y se descartan sin ego."],["Construir","Convertimos lo que funciona en tecnología útil en la que personas y empresas pueden confiar."],["Evolucionar","Cada producto nos enseña algo. Seguimos aprendiendo, refinando y avanzando."]] },
+      faq: { eyebrow: "( 05 ) — Preguntas frecuentes", title: "Todas las respuestas que necesitas",
+        items: [["¿Qué es RÖK Digital Labs?","Un laboratorio de tecnología independiente enfocado en investigar, diseñar, desarrollar y lanzar soluciones digitales que resuelven problemas reales."],["¿En qué trabajan?","En cuatro áreas: desarrollo de software, productos digitales, IA y automatización, e investigación e innovación."],["¿Cuál es su primer producto?","Una plataforma digital de empleo y talento que conecta empresas con personas que buscan oportunidades profesionales. Actualmente está en desarrollo."],["¿RÖK es solo ese producto?","No. La plataforma es la primera de muchas. La meta es que RÖK sea el laboratorio detrás de múltiples productos digitales independientes."],["¿Podemos colaborar?","Sí. Siempre estamos abiertos a colaboraciones, alianzas y nuevas oportunidades con sentido. Escríbenos y cuéntanos tu idea."]] },
+      contact: { eyebrow: "( 06 ) — Contacto", a: "¿Tienes una idea que vale la pena ", b: "construir?",
+        text: "Siempre estamos abiertos a colaboraciones, alianzas y nuevas oportunidades con sentido.", cta: "Inicia una conversación", copy: "Copiar", copied: "Copiado" },
+      foot: { desc: "Un laboratorio independiente de productos digitales y software.", links: "Enlaces", projects: "Proyectos", rights: "Todos los derechos reservados." }
+    }
+  };
+
+  var ICONS = {
+    code: '<path d="M11 9 4 16l7 7"/><path d="M21 9l7 7-7 7"/><path d="M18 6l-4 20"/>',
+    cube: '<path d="M16 3 28 9.5v13L16 29 4 22.5v-13L16 3Z"/><path d="M4 9.5 16 16l12-6.5"/><path d="M16 16v13"/>',
+    nodes: '<circle cx="8" cy="8" r="3"/><circle cx="24" cy="10" r="3"/><circle cx="16" cy="25" r="3"/><path d="M10.6 9.2 21.4 9.8M9.5 10.6l5 11.6M22.5 12.6l-5 10.4"/>',
+    flask: '<path d="M12 4h8M13 4v8L6 25a2 2 0 0 0 1.8 3h16.4a2 2 0 0 0 1.8-3L19 12V4"/><path d="M9.5 20h13"/>'
+  };
+  function icon(n) {
+    return '<svg class="ico" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[n] + '</svg>';
+  }
+  var ARROW = '<svg class="arrow" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13 13 5M6 5h7v7"/></svg>';
+
+  function pillarShape(i) {
+    var a = 'width="72" height="72" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"';
+    if (i === 0) return '<svg ' + a + '><circle cx="36" cy="36" r="30"/><circle cx="36" cy="36" r="16" stroke-dasharray="2 5"/><circle cx="36" cy="6" r="3.5" fill="currentColor" stroke="none"/></svg>';
+    if (i === 1) return '<svg ' + a + '><rect x="8" y="8" width="56" height="56"/><rect x="22" y="22" width="28" height="28"/><path d="M8 8l14 14M64 8 50 22M8 64l14-14M64 64 50 50"/></svg>';
+    return '<svg ' + a + '><path d="M36 6 66 62H6L36 6Z"/><path d="M36 28 51 56H21L36 28Z" stroke-dasharray="2 5"/></svg>';
+  }
+
+  var viz = (function () {
+    var nodes = [[250,70,0],[410,160,.6],[380,330,1.2],[190,400,1.8],[90,250,2.4],[250,235,.3]];
+    var n = nodes.map(function (p) {
+      return '<circle class="node" cx="' + p[0] + '" cy="' + p[1] + '" r="5" fill="#D6F36A" style="animation-delay:' + p[2] + 's"/><circle cx="' + p[0] + '" cy="' + p[1] + '" r="14" fill="none" stroke="#F1EFE8" stroke-opacity=".2"/>';
+    }).join("");
+    var lines = [[34,90,"#D6F36A",14],[50,120,"#F1EFE8",26],[66,64,"#777777",26]].map(function (l, i) {
+      return '<rect class="line" x="' + l[3] + '" y="' + l[0] + '" width="' + l[1] + '" height="5" rx="2.5" fill="' + l[2] + '" opacity=".85" style="animation-delay:' + (i * .5) + 's"/>';
+    }).join("");
+    return '<svg viewBox="0 0 500 500" role="img" aria-label="Abstract diagram of connected nodes, orbits and code">' +
+      '<g class="spin"><circle cx="250" cy="250" r="200" fill="none" stroke="#F1EFE8" stroke-opacity=".18" stroke-dasharray="2 10"/><circle cx="450" cy="250" r="7" fill="#D6F36A"/></g>' +
+      '<g class="spin-r"><circle cx="250" cy="250" r="150" fill="none" stroke="#F1EFE8" stroke-opacity=".28"/><rect x="95" y="243" width="14" height="14" fill="none" stroke="#D6F36A" stroke-width="1.5"/></g>' +
+      '<circle cx="250" cy="250" r="95" fill="none" stroke="#777777" stroke-opacity=".6" stroke-dasharray="1 6"/>' +
+      '<g class="flow" stroke="#D6F36A" stroke-opacity=".55" stroke-width="1" fill="none" stroke-dasharray="6 6"><path d="M250 70 L410 160 L380 330 L190 400 L90 250 L250 70"/><path d="M250 235 L250 70 M250 235 L380 330 M250 235 L90 250 M250 235 L190 400"/></g>' +
+      n +
+      '<g class="float" transform="translate(300 380)"><rect width="170" height="88" rx="6" fill="#171717" stroke="#F1EFE8" stroke-opacity=".25"/><circle cx="14" cy="14" r="3" fill="#D6F36A"/><circle cx="26" cy="14" r="3" fill="#777777"/><circle cx="38" cy="14" r="3" fill="#777777"/>' + lines + '</g>' +
+      '<g stroke="#F1EFE8" stroke-opacity=".35"><path d="M20 20h16M20 20v16M480 20h-16M480 20v16M20 480h16M20 480v-16M480 480h-16M480 480v-16"/></g>' +
+      '<text x="36" y="472" fill="#777777" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="2">LAB/001 — EXPERIMENT</text></svg>';
+  })();
+
+  var lang = "en";
+  try {
+    var saved = localStorage.getItem("rok-lang");
+    if (saved === "es" || saved === "en") lang = saved;
+    else if ((navigator.language || "").slice(0, 2) === "es") lang = "es";
+  } catch (e) {}
+
+  function el(id) { return document.getElementById(id); }
+
+  function render() {
+    var t = D[lang];
+    document.documentElement.lang = lang;
+
+    var langSw = '<div class="lang" role="group" aria-label="' + t.nav.lang + '"><button type="button" data-l="en" lang="en"' + (lang === "en" ? ' aria-current="true"' : "") + '>en</button><span aria-hidden="true">/</span><button type="button" data-l="es" lang="es"' + (lang === "es" ? ' aria-current="true"' : "") + '>es</button></div>';
+
+    el("nav").innerHTML =
+      '<a class="brand" href="#top" aria-label="RÖK Digital Labs">RÖK<span class="dot"></span><small>Digital Labs</small></a>' +
+      '<ul class="links">' + t.nav.links.map(function (l) { return '<li><a href="#' + l[0] + '">' + l[1] + '</a></li>'; }).join("") + '</ul>' +
+      '<div class="right">' + langSw + '<a class="btn btn-primary cta-top" href="#contact" style="padding:.7rem 1.25rem">' + t.nav.cta + '</a>' +
+      '<button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mobile" aria-label="' + t.nav.open + '">+</button></div>';
+
+    el("mobile-links").innerHTML = '<ul>' + t.nav.links.map(function (l) { return '<li><a href="#' + l[0] + '">' + l[1] + '</a></li>'; }).join("") + '</ul>';
+
+    var track = ""; for (var i = 0; i < 8; i++) track += '<span>' + site.tagline + '</span>';
+
+    el("app").innerHTML =
+      '<section class="hero" id="top" aria-labelledby="h1"><div class="gridbg" aria-hidden="true"></div>' +
+        '<div class="wrap hero-in"><div>' +
+          '<p class="eyebrow kicker">' + t.hero.kicker + '</p>' +
+          '<h1 id="h1" class="display">' + t.hero.l1 + '<br>' + t.hero.l2 + '<em>' + t.hero.l2a + '</em></h1>' +
+          '<p class="lead">' + t.hero.text + '</p>' +
+          '<div class="ctas"><a class="btn btn-primary" href="#products">' + t.hero.p + ARROW + '</a><a class="btn btn-ghost" href="#contact">' + t.hero.s + '</a></div>' +
+        '</div><div class="viz">' + viz + '</div></div>' +
+        '<div class="marquee" aria-hidden="true"><div class="track"><div style="display:flex">' + track + '</div><div style="display:flex">' + track + '</div></div></div>' +
+      '</section>' +
+
+      '<section class="band light about" id="about" aria-labelledby="about-t"><div class="gridbg" aria-hidden="true"></div><div class="wrap rel">' +
+        '<div class="about-top"><p class="eyebrow">' + t.about.eyebrow + '</p><div>' +
+          '<h2 id="about-t" class="display">' + t.about.a + '<br><span>' + t.about.b + '</span></h2>' +
+          '<div class="about-cols"><p>' + t.about.text + '</p><ul class="disc">' +
+            t.about.disc.map(function (d, i) { return '<li><small>0' + (i + 1) + '</small><p>' + d + '</p></li>'; }).join("") + '</ul></div>' +
+          '<h3 class="eyebrow pillars-h">' + t.about.ph + '</h3>' +
+          '<ul class="pillars">' + t.about.pillars.map(function (p, i) {
+            return '<li><article class="pillar">' + pillarShape(i) + '<div><h4>' + p[0] + '</h4><p>' + p[1] + '</p></div></article></li>';
+          }).join("") + '</ul>' +
+        '</div></div></div></section>' +
+
+      '<section class="band light" id="what-we-do" style="padding-top:2rem" aria-labelledby="wwd-t"><div class="wrap">' +
+        '<div class="wwd-head"><div><p class="eyebrow">' + t.wwd.eyebrow + '</p><h2 id="wwd-t" class="display">' + t.wwd.title + '</h2></div><p>' + t.wwd.intro + '</p></div>' +
+        '<ul class="cap">' + t.wwd.items.map(function (c, i) {
+          return '<li><article><div class="row"><span class="num">0' + (i + 1) + '</span>' + icon(c[0]) + '</div><div><h3>' + c[1] + '</h3><p>' + c[2] + '</p></div></article></li>';
+        }).join("") + '</ul></div></section>' +
+
+      '<section class="band dark" id="products" aria-labelledby="prod-t"><div class="gridbg" aria-hidden="true" style="opacity:.7"></div><div class="wrap rel">' +
+        '<div class="prod-head"><div><p class="eyebrow" style="color:var(--lime)">' + t.prod.eyebrow + '</p><h2 id="prod-t" class="display">' + t.prod.a + '<br>' + t.prod.b + '</h2></div><p>' + t.prod.intro + '</p></div>' +
+        '<ul class="prod-grid"><li><article class="pcard"><div><div class="tags"><span class="id">' + t.prod.label + ' / 01</span><span class="pill cat">HRTech</span><span class="pill st"><i></i>' + t.prod.status + '</span></div>' +
+          '<h3 class="display">' + t.prod.name + '</h3><p>' + t.prod.desc + '</p></div>' +
+          '<a class="btn btn-primary" href="#contact">' + t.prod.cta + ARROW + '</a></article></li>' +
+        '<li><div class="next"><span class="id">' + t.prod.label + ' / 02</span><div><p class="t">' + t.prod.na + '<br>' + t.prod.nb + '</p><p class="s">' + t.prod.soon + '</p></div></div></li></ul>' +
+      '</div></section>' +
+
+      '<section class="band lime" id="philosophy" aria-labelledby="phil-t"><div class="wrap">' +
+        '<div class="phil-head"><div><p class="eyebrow">' + t.phil.eyebrow + '</p><h2 id="phil-t" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">' + t.phil.items.map(function (x) { return x[0]; }).join(". ") + '.</h2></div><p>' + t.phil.intro + '</p></div>' +
+        '<ol class="phil">' + t.phil.items.map(function (x, i) {
+          return '<li><div class="r"><span class="n">0' + (i + 1) + '</span><p class="w display" aria-hidden="true">' + x[0] + '.</p><p>' + x[1] + '</p></div></li>';
+        }).join("") + '</ol></div></section>' +
+
+      '<section class="band light" id="faq" aria-labelledby="faq-t"><div class="wrap faq">' +
+        '<div><p class="eyebrow">' + t.faq.eyebrow + '</p><h2 id="faq-t" class="display">' + t.faq.title + '</h2></div>' +
+        '<div class="list">' + t.faq.items.map(function (q, i) {
+          return '<details' + (i === 0 ? ' open' : '') + '><summary>' + q[0] + '<span class="pm" aria-hidden="true"></span></summary><p>' + q[1] + '</p></details>';
+        }).join("") + '</div></div></section>' +
+
+      '<section class="band dark contact" id="contact" aria-labelledby="c-t"><div class="gridbg" aria-hidden="true"></div><div class="orbit" aria-hidden="true"></div><div class="wrap rel">' +
+        '<p class="eyebrow" style="color:var(--lime)">' + t.contact.eyebrow + '</p>' +
+        '<h2 id="c-t" class="display">' + t.contact.a + '<em>' + t.contact.b + '</em></h2>' +
+        '<p class="lead">' + t.contact.text + '</p>' +
+        '<div class="act"><a class="btn btn-primary" href="mailto:' + site.email + '" style="padding:1.1rem 2rem">' + t.contact.cta + ARROW + '</a>' +
+        '<div class="mail"><code>' + site.email + '</code><button class="copy" id="copy" type="button">' + t.contact.copy + '</button></div></div>' +
+      '</div></section>';
+
+    el("footer").innerHTML =
+      '<div class="wrap foot"><div><p class="big">RÖK<span class="dot"></span></p><p class="desc">' + t.foot.desc + '</p><p class="tag">' + site.tagline + '</p></div>' +
+      '<nav aria-label="' + t.foot.links + '"><h2 class="eyebrow">' + t.foot.links + '</h2><ul>' + t.nav.links.map(function (l) { return '<li><a href="#' + l[0] + '">' + l[1] + '</a></li>'; }).join("") + '</ul></nav>' +
+      '<div><h2 class="eyebrow">' + t.foot.projects + '</h2><ul><li><a href="#products">' + t.prod.name + '</a></li><li><span class="soon">' + t.prod.soon + '</span></li></ul></div></div>' +
+      '<div class="wrap copyr">© ' + new Date().getFullYear() + ' RÖK Digital Labs. ' + t.foot.rights + '</div>';
+
+    bind();
+  }
+
+  function bind() {
+    var t = D[lang];
+    Array.prototype.forEach.call(document.querySelectorAll(".lang button"), function (b) {
+      b.addEventListener("click", function () {
+        lang = b.getAttribute("data-l");
+        try { localStorage.setItem("rok-lang", lang); } catch (e) {}
+        render();
+      });
+    });
+    var burger = el("burger"), mobile = el("mobile");
+    burger.addEventListener("click", function () {
+      var open = mobile.hidden;
+      mobile.hidden = !open;
+      burger.setAttribute("aria-expanded", String(open));
+      burger.setAttribute("aria-label", open ? t.nav.close : t.nav.open);
+      burger.textContent = open ? "×" : "+";
+    });
+    Array.prototype.forEach.call(mobile.querySelectorAll("a"), function (a) {
+      a.addEventListener("click", function () { mobile.hidden = true; });
+    });
+    var copy = el("copy");
+    copy.addEventListener("click", function () {
+      function done() { copy.textContent = t.contact.copied; setTimeout(function () { copy.textContent = t.contact.copy; }, 1600); }
+      var range = document.createRange(); range.selectNodeContents(copy.previousElementSibling);
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(site.email).then(done, function () {});
+      }
+    });
+  }
+
+  render();
+})();
+</script>
+
+</body></html>
